@@ -1,0 +1,52 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+6 rows in set (0.00 sec)
+
+mysql> create database IIT-14TH BATCH;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-14TH BATCH' at line 1
+mysql> create database IIT;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| iit                |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+7 rows in set (0.00 sec)
+
+mysql> CREATE TABLE STUDENT(
+    -> CREATE TABLE STUDENT(STUDENT_ID INT , STUDENT_NAME VARCHAR(30), SESSION VARCHAR(10),CGPA FLOAT(5,2),GENDER VARCHAR(7),MOBILEPHONE VARCHAR(15),EMAIL VARCHAR(100),DOB DATE);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CREATE TABLE STUDENT(STUDENT_ID INT , STUDENT_NAME VARCHAR(30), SESSION VARCHAR(' at line 2
+mysql> CREATE TABLE STUDENT(STUDENT_ID INT , STUDENT_NAME VARCHAR(30), SESSION VARCHAR(10),CGPA FLOAT(5,2),GENDER VARCHAR(7),MOBILEPHONE VARCHAR(15),EMAIL VARCHAR(100),DOB DATE);
+ERROR 1046 (3D000): No database selected
+mysql> USE iit;
+Database changed
+mysql>  CREATE TABLE STUDENT(STUDENT_ID INT , STUDENT_NAME VARCHAR(30), SESSION VARCHAR(10),CGPA FLOAT(5,2),GENDER VARCHAR(7),MOBILEPHONE VARCHAR(15),EMAIL VARCHAR(100),DOB DATE);
+Query OK, 0 rows affected, 1 warning (0.02 sec)
+
+mysql> SHOW TABLES;
++---------------+
+| Tables_in_iit |
++---------------+
+| student       |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO CUST(CUST_ID,CUST_NAME) VALUES (1,'ASD');
+ERROR 1146 (42S02): Table 'iit.cust' doesn't exist
