@@ -1,0 +1,188 @@
+mysql> USE IIT;
+Database changed
+mysql> INSERT INTO CUST(CUST_ID,CUST_NAME) VALUES(2,'BCD');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO CUST(CUST_ID,CUST_NAME) VALUES(3,'EFG');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> CREATE TABLE TEST(
+    -> ID INT,NAME VARCHAR(50),AGE INT);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE USER_TYPE(U_ID INT,USER_TYPE_ID INT PRIMARY KEY,USER_TYPE VARCHAR(20));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> DROP TABLE USER_TYPE;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>  CREATE TABLE USER_TYPE(U_ID INT,USER_TYPE_ID INT PRIMARY KEY,USER_TYPE_NAME VARCHAR(20));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO USER_TYPE(USER_TYPE_ID,USER_TYPE_NAME) VALUES(1,'ABC'),(2,DEF),(3,GHI),(4,JKL);
+ERROR 1054 (42S22): Unknown column 'DEF' in 'field list'
+mysql> INSERT INTO USER_TYPE(USER_TYPE_ID,USER_TYPE_NAME) VALUES(1,'ABC'),(2,'DEF'),(3,'GHI'),(4,'JKL');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE USER(USER_ID INT,USER_NAME VARCHAR(20) ,DOD DATE,USER_TYPE_ID_INT,FOREIGN KEY(USER_TYPE_ID) REFRENCES USER_TYPE(USER_TYPE_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',FOREIGN KEY(USER_TYPE_ID) REFRENCES USER_TYPE(USER_TYPE_ID))' at line 1
+mysql> CREATE TABLE USER(USER_ID INT PRIMARY KEY,USER_NAME VARCHAR(20) ,DOD DATE,USER_TYPE_ID_INT,FOREIGN KEY(USER_TYPE_ID) REFRENCES USER_TYPE(USER_TYPE_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',FOREIGN KEY(USER_TYPE_ID) REFRENCES USER_TYPE(USER_TYPE_ID))' at line 1
+mysql>  CREATE TABLE USER(USER_ID INT PRIMARY KEY,USER_NAME VARCHAR(20) ,DOB DATE,USER_TYPE_ID_INT,FOREIGN KEY(USER_TYPE_ID) REFRENCES USER_TYPE(USER_TYPE_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',FOREIGN KEY(USER_TYPE_ID) REFRENCES USER_TYPE(USER_TYPE_ID))' at line 1
+mysql> CREATE TABLE USER(USER_ID INT,USER_NAME VARCHAR(20) ,DOD DATE,USER_TYPE_ID INT,FOREIGN KEY(USER_TYPE_ID) REFRENCES USER_TYPE(USER_TYPE_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'REFRENCES USER_TYPE(USER_TYPE_ID))' at line 1
+mysql> CREATE TABLE USER(USER_ID INT,USER_NAME VARCHAR(20) ,DOD DATE,USER_TYPE_ID INT,FOREIGN KEY(USER_TYPE_ID) REFERENCES USER_TYPE(USER_TYPE_ID));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> DROP TABLE USER;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>  CREATE TABLE USER(USER_ID INT,USER_NAME VARCHAR(20) ,DOB DATE,USER_TYPE_ID INT,FOREIGN KEY(USER_TYPE_ID) REFERENCES USER_TYPE(USER_TYPE_ID));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO USER(USER_ID,USER_NAME,DOB,USER_TYPE_ID) VALUES(101,'QWE','2020-01-01',1);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO USER(USER_ID,USER_NAME,DOB,USER_TYPE_ID) VALUES(102,'LQWE','2000-01-01',1);
+Query OK, 1 row affected (0.00 sec)
+
+mysql>  INSERT INTO USER(USER_ID,USER_NAME,DOB,USER_TYPE_ID) VALUES(102,'LQWE','2000-01-01',5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit`.`user`, CONSTRAINT `user_ibfk_1` FOREIGN KEY (`USER_TYPE_ID`) REFERENCES `user_type` (`USER_TYPE_ID`))
+mysql> CREATE TABLE SG(G_ID INT PRIMARY KEY,G_TYPE VARCHAR(10));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSER INTO SG(G_ID,G_TYPE) VALUES(1,'MALE'),(2,'FEMALE);
+    '> 
+    '> ^C
+mysql> 
+mysql>  INSER INTO SG(G_ID,G_TYPE) VALUES(1,'MALE'),(2,'FEMALE);
+    '> 
+    '> INSER INTO SG(G_ID,G_TYPE) VALUES(1,'MALE'),(2,'FEMALE');
+    '> ^C
+mysql>  INSER INTO SG(G_ID,G_TYPE) VALUES(1,'MALE'),(2,'FEMALE');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'INSER INTO SG(G_ID,G_TYPE) VALUES(1,'MALE'),(2,'FEMALE')' at line 1
+mysql>  INSER INTO SG(G_ID,G_TYPE) VALUES(1,'MALE');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'INSER INTO SG(G_ID,G_TYPE) VALUES(1,'MALE')' at line 1
+mysql> INSER INTO SG(G_ID,G_TYPE) VALUES(1,'MALE');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'INSER INTO SG(G_ID,G_TYPE) VALUES(1,'MALE')' at line 1
+mysql> INSERT INTO SG(G_ID,G_TYPE) VALUES(1,'MALE'),(2,'FEMALE');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SHOW TABLES;
++---------------+
+| Tables_in_iit |
++---------------+
+| cust          |
+| sg            |
+| student       |
+| test          |
+| user          |
+| user_type     |
++---------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT * FROM SG;
++------+--------+
+| G_ID | G_TYPE |
++------+--------+
+|    1 | MALE   |
+|    2 | FEMALE |
++------+--------+
+2 rows in set (0.00 sec)
+
+mysql> CREATE TABLE S_INFO(S_ID INT, S_NAME VARCHAR(20),FOREIGN KEY(G_ID) REFERENCES SG(G_ID));
+ERROR 1072 (42000): Key column 'G_ID' doesn't exist in table
+mysql>  CREATE TABLE S_INFO(S_ID INT, S_NAME VARCHAR(20),G_ID INT,FOREIGN KEY(G_ID) REFERENCES SG(G_ID));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO S_INFO(S_ID,S_NAME,G_ID) VALUES (1957,'TUHIN',1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql>  INSERT INTO S_INFO(S_ID,S_NAME,G_ID) VALUES (1988,'EMA',2);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> CREATE TABLE_TEST1(TEST_ID INT, TEST_NAME VARCHAR (20),AGE SMALLINT,CHECK(AGE>=10));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TABLE_TEST1(TEST_ID INT, TEST_NAME VARCHAR (20),AGE SMALLINT,CHECK(AGE>=10))' at line 1
+mysql> CREATE TABLE TEST1(TEST_ID INT, TEST_NAME VARCHAR (20),AGE SMALLINT,CHECK(AGE>=10));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID,TEST_NAME,AGE) VALUES (101,'ASD',12);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID,TEST_NAME,AGE) VALUES (101,'ASD',21);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID,TEST_NAME,AGE) VALUES (101,'ASD',9);
+ERROR 3819 (HY000): Check constraint 'test1_chk_1' is violated.
+mysql> DROP TABLE TEST1;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE TEST1(TEST_ID INT, TEST_NAME VARCHAR (20) DEFAULT 'ECG',AGE SMALLINT,CHECK(AGE>=18));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> DROP TABLE TEST1;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE TEST1(TEST_ID INT, TEST_NAME VARCHAR (20),AGE SMALLINT,CHECK(AGE>=18),TEST_DATE DATETIME DEFAULT CURRENT_TIMESTAMP);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID,AGE) VALUES(101,21);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM TEST1;
++---------+-----------+------+---------------------+
+| TEST_ID | TEST_NAME | AGE  | TEST_DATE           |
++---------+-----------+------+---------------------+
+|     101 | NULL      |   21 | 2025-10-12 12:13:31 |
++---------+-----------+------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> DROP TABLE TEST1;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>  CREATE TABLE TEST1(TEST_ID INT, TEST_NAME VARCHAR (20) DEFAULT 'MA',AGE SMALLINT,CHECK(AGE>=18),TEST_DATE DATETIME DEFAULT CURRENT_TIMESTAMP);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>  INSERT INTO TEST1(TEST_ID,AGE) VALUES(101,21);
+Query OK, 1 row affected (0.00 sec)
+
+mysql>  INSERT INTO TEST1(TEST_ID,AGE) VALUES(102,21);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM TEST1;
++---------+-----------+------+---------------------+
+| TEST_ID | TEST_NAME | AGE  | TEST_DATE           |
++---------+-----------+------+---------------------+
+|     101 | MA        |   21 | 2025-10-12 12:22:40 |
+|     102 | MA        |   21 | 2025-10-12 12:23:00 |
++---------+-----------+------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql>  INSERT INTO SG(G_ID,G_TYPE) VALUES(3,'MALE');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM SG;
++------+--------+
+| G_ID | G_TYPE |
++------+--------+
+|    1 | MALE   |
+|    2 | FEMALE |
+|    3 | MALE   |
++------+--------+
+3 rows in set (0.00 sec)
+
+mysql>  INSERT INTO S_INFO(S_ID,S_NAME,G_ID) VALUES (1957,'TUHIN',4);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit`.`s_info`, CONSTRAINT `s_info_ibfk_1` FOREIGN KEY (`G_ID`) REFERENCES `sg` (`G_ID`))
+mysql> SELECT * FROM S_INFO;
++------+--------+------+
+| S_ID | S_NAME | G_ID |
++------+--------+------+
+| 1957 | TUHIN  |    1 |
+| 1988 | EMA    |    2 |
++------+--------+------+
+2 rows in set (0.00 sec)
+
+mysql> NOTEE
